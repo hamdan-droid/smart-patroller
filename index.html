@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPatrol AI — Pilot Launch Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0B1D3A;--navy-mid:#122B52;--navy-light:#1A3766;
+  --white:#FFFFFF;--off:#F4F6F9;
+  --g100:#E8ECF1;--g200:#D0D6E0;--g400:#8D96A8;--g600:#5A6478;
+  --orange:#FF6B35;--orange-s:rgba(255,107,53,0.08);--orange-b:rgba(255,107,53,0.2);
+  --green:#2ECC71;--green-s:rgba(46,204,113,0.08);
+  --blue:#3B82F6;--blue-s:rgba(59,130,246,0.08);
+  --red:#EF4444;--red-s:rgba(239,68,68,0.08);
+  --yellow:#F59E0B;
+  --f:'Manrope',sans-serif;--mono:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--white);color:var(--navy);-webkit-font-smoothing:antialiased}
+
+/* Slides */
+.slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:56px 28px;position:relative}
+.slide__inner{max-width:900px;margin:0 auto;width:100%}
+.tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:14px}
+h2.sh{font-family:var(--f);font-size:clamp(22px,3.5vw,34px);font-weight:800;color:var(--navy);line-height:1.15;margin:0 0 10px}
+.lead{font-family:var(--f);font-size:15px;color:var(--g600);line-height:1.7;margin:0 0 24px;max-width:660px}
+.flex{display:flex;gap:16px;flex-wrap:wrap}
+.flex12{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Stat */
+.stat{flex:1 1 160px;background:var(--white);border-radius:10px;padding:22px 18px;text-align:center;border:1px solid var(--g100)}
+.stat__v{font-family:var(--f);font-size:36px;font-weight:800;line-height:1}
+.stat__u{font-family:var(--mono);font-size:12px;color:var(--g400)}
+.stat__l{font-family:var(--f);font-size:12px;color:var(--g400);margin-top:4px}
+
+/* Icon box */
+.ib{flex:1 1 200px;display:flex;gap:14px;align-items:flex-start}
+.ib__icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ib__t{font-family:var(--f);font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.ib__d{font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6}
+
+/* Flow step */
+.fs{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:20px}
+.fs:last-child{padding-bottom:0}
+.fs__line{position:absolute;left:17px;top:38px;bottom:0;width:2px;background:var(--g100)}
+.fs:last-child .fs__line{display:none}
+.fs__num{width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;flex-shrink:0;position:relative;z-index:1}
+.fs__t{font-family:var(--f);font-size:14px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.fs__d{font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6}
+
+/* KPI row */
+.kpi{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--g100)}
+.kpi__icon{font-size:20px;width:32px;text-align:center}
+.kpi__label{flex:1;font-family:var(--f);font-size:13px;font-weight:600;color:var(--navy)}
+.kpi__target{font-family:var(--mono);font-size:13px;font-weight:700;padding:4px 12px;border-radius:6px}
+
+/* Timeline */
+.tl{flex:1 1 180px;border-radius:10px;padding:18px 16px}
+.tl__w{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.1em;margin-bottom:6px}
+.tl__t{font-family:var(--f);font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.tl__d{font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.5}
+
+/* Phone mockup */
+.phone{width:220px;background:var(--navy);border-radius:24px;padding:12px 10px;margin:0 auto;box-shadow:0 8px 32px rgba(11,29,58,0.2)}
+.phone__notch{width:50px;height:4px;border-radius:2px;background:var(--navy-light);margin:0 auto 10px}
+.phone__screen{background:var(--white);border-radius:16px;padding:14px 12px;min-height:320px}
+.phone__label{font-family:var(--mono);font-size:8px;color:var(--g400);letter-spacing:0.1em;margin-bottom:8px}
+.phone__capture{background:var(--off);border-radius:10px;height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;border:1px dashed var(--g200);text-align:center}
+.phone__row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--g100)}
+.phone__row:last-child{border-bottom:none}
+.phone__item{font-family:var(--f);font-size:10px;color:var(--g600)}
+.phone__badge{font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px}
+.phone__btns{margin-top:10px;display:flex;gap:6px}
+.phone__btn{flex:1;border-radius:6px;padding:7px 0;text-align:center;font-family:var(--f);font-size:10px;font-weight:700}
+
+/* Card */
+.card{background:var(--off);border-radius:10px;padding:20px 22px}
+.card--w{background:var(--white);border:1px solid var(--g100)}
+.card__t{font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.card__text{font-family:var(--f);font-size:13px;color:var(--g600);line-height:1.7}
+
+/* Callout */
+.callout{background:var(--orange-s);border:1px solid var(--orange-b);border-radius:8px;padding:14px 18px}
+.callout__t{font-family:var(--f);font-size:12px;font-weight:700;color:var(--orange);margin-bottom:3px}
+.callout__d{font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6}
+
+/* Roles card */
+.role{flex:1 1 155px;background:var(--white);border-radius:10px;padding:18px 16px;border:1px solid var(--g100)}
+.role__t{font-family:var(--f);font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.role__item{font-family:var(--f);font-size:11px;color:var(--g600);padding:4px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.role__dot{font-size:8px;margin-top:4px;flex-shrink:0}
+
+/* Guidelines table */
+.gl-table{width:100%;border-collapse:collapse;margin-top:8px}
+.gl-table th{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--g400);padding:8px 10px;border-bottom:2px solid var(--g100);text-align:left;background:var(--off)}
+.gl-table td{font-family:var(--f);font-size:11px;color:var(--g600);padding:8px 10px;border-bottom:1px solid var(--g100);vertical-align:top;line-height:1.5}
+.gl-table td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.gl-cat{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;display:inline-block}
+
+/* Sec card */
+.sc{background:var(--off);border-radius:8px;padding:14px}
+.sc__t{font-family:var(--f);font-size:12px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.sc__d{font-family:var(--f);font-size:11px;color:var(--g600);line-height:1.5}
+
+/* Nav buttons */
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+.nav a{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;padding:8px 16px;border-radius:8px;transition:all 0.2s;cursor:pointer}
+.nav a:hover{transform:translateY(-1px)}
+.nav--audience a{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:var(--g200)}
+.nav--audience a:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25)}
+.nav--audience a .nav__dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.nav--sections a{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--g400)}
+.nav--sections a:hover{color:var(--g200);border-color:rgba(255,255,255,0.18)}
+
+/* Print */
+@media print {
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .nav{display:none!important}
+  .slide{min-height:auto;page-break-after:always;break-after:page;padding:36px 24px}
+  .slide:last-child{page-break-after:avoid}
+  .flex,.flex12{page-break-inside:avoid;break-inside:avoid}
+  .card,.card--w,.callout,.role,.stat,.tl,.sc{page-break-inside:avoid;break-inside:avoid}
+  .tag,h2.sh,.lead{page-break-after:avoid;break-after:avoid}
+  .phone{page-break-inside:avoid;break-inside:avoid}
+  h2.sh{font-size:26px}
+  .stat__v{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SLIDE 1: TITLE ═══ -->
+<section class="slide" style="background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 60%,var(--navy-light) 100%)">
+<div class="slide__inner">
+  <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--g400);margin-bottom:32px">BOOLANGA × TALABAT · PILOT LAUNCH 2026</div>
+  <h1 style="font-family:var(--f);font-size:clamp(30px,5vw,48px);font-weight:800;color:var(--white);line-height:1.1;margin:0 0 14px">SmartPatrol AI</h1>
+  <p style="font-family:var(--f);font-size:20px;font-weight:600;color:var(--g200);margin-bottom:16px;max-width:560px;line-height:1.5">AI-powered compliance auditing for T-Patrol operations across all markets</p>
+  <p style="font-family:var(--f);font-size:14px;color:var(--g400);margin-bottom:24px">Stakeholder briefing — IT, Compliance, Regional Logistics, T-Patrollers</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.08em;color:var(--g400);border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);padding:6px 14px;border-radius:6px;text-transform:uppercase">All Markets</span>
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.08em;color:var(--g400);border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);padding:6px 14px;border-radius:6px;text-transform:uppercase">Pilot Phase</span>
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.08em;color:var(--orange);border:1px solid var(--orange-b);background:var(--orange-s);padding:6px 14px;border-radius:6px;text-transform:uppercase">Module A: AI-Assisted T-Patrol</span>
+  </div>
+
+  <!-- JUMP TO BY AUDIENCE -->
+  <div style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.14em;color:var(--g400);margin-top:28px;margin-bottom:10px;text-transform:uppercase">JUMP TO YOUR SECTION</div>
+  <div class="nav nav--audience">
+    <a href="#patrollers"><span class="nav__dot" style="background:var(--orange)"></span>T-Patrollers</a>
+    <a href="#guidelines"><span class="nav__dot" style="background:var(--red)"></span>Regional / Market POCs</a>
+    <a href="#architecture"><span class="nav__dot" style="background:var(--blue)"></span>IT & Security</a>
+    <a href="#kpis"><span class="nav__dot" style="background:var(--green)"></span>Compliance / RQS</a>
+    <a href="#pilot"><span class="nav__dot" style="background:var(--yellow)"></span>Logistics</a>
+  </div>
+
+  <!-- ALL SECTIONS -->
+  <div style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.14em;color:rgba(255,255,255,0.2);margin-top:16px;margin-bottom:8px;text-transform:uppercase">ALL SECTIONS</div>
+  <div class="nav nav--sections">
+    <a href="#challenge">Challenge</a>
+    <a href="#whatisit">What Is It</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#changes">What Changes</a>
+    <a href="#guidelines">Guidelines</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#security">Security</a>
+    <a href="#pilot">Pilot Plan</a>
+    <a href="#kpis">KPIs</a>
+    <a href="#patrollers">Patrollers</a>
+    <a href="#roles">Roles</a>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 2: THE PROBLEM ═══ -->
+<section class="slide" id="challenge">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--orange)">THE CHALLENGE</div>
+  <h2 class="sh">Manual audits can't scale with fleet growth</h2>
+  <p class="lead">Current patrol-based checks cover a limited portion of the fleet. As rider counts grow, the gap between audited and unaudited riders widens.</p>
+  <div class="flex" style="margin-bottom:24px">
+    <div class="stat"><div class="stat__v" style="color:var(--yellow)">10-12<span class="stat__u"> min</span></div><div class="stat__l">Per manual check</div></div>
+    <div class="stat"><div class="stat__v" style="color:var(--red)">~38<span class="stat__u">%</span></div><div class="stat__l">Typical fleet coverage</div></div>
+    <div class="stat"><div class="stat__v" style="color:var(--g400)">60<span class="stat__u">%</span></div><div class="stat__l">Patroller time on audits</div></div>
+  </div>
+  <div class="card">
+    <div class="card__t">What this means in practice</div>
+    <div class="card__text">Patrollers spend nearly half their shift on admin and coordination rather than audits. Subjective scoring varies between patrollers and across markets. There is no standardized, evidence-backed compliance trail at fleet scale.</div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 3: WHAT IS IT ═══ -->
+<section class="slide" style="background:var(--off)" id="whatisit">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--orange)">WHAT IS SMARTPATROL AI</div>
+  <h2 class="sh">AI that makes every check faster, more accurate, and standardized</h2>
+  <p class="lead">An AI compliance layer that integrates into the existing Boolanga app. It analyzes rider photos in real-time and pre-fills audit results — patrollers review, confirm or override, and move on.</p>
+  <div class="flex" style="margin-bottom:24px">
+    <div class="ib"><div class="ib__icon" style="background:var(--orange-s)">⚡</div><div><div class="ib__t">Under 10 seconds</div><div class="ib__d">AI analyzes the full rider image and returns compliance results before the patroller finishes looking.</div></div></div>
+    <div class="ib"><div class="ib__icon" style="background:var(--green-s)">🎯</div><div><div class="ib__t">Pre-filled answers</div><div class="ib__d">Every compliance question auto-populated. Patroller confirms or taps 'Disagree' to override any section.</div></div></div>
+    <div class="ib"><div class="ib__icon" style="background:var(--blue-s)">📊</div><div><div class="ib__t">Standardized scoring</div><div class="ib__d">Same AI model, same criteria across all markets. No more variance between patrollers or regions.</div></div></div>
+  </div>
+  <div class="card card--w">
+    <div class="card__t">What the AI checks</div>
+    <div class="card__text">Uniform condition and completeness — Branding placement and quality — Helmet type and condition — Safety gear (vest, gloves) — Windshield status — Overall rider presentation. Non-visual checks (hygiene, odor, politeness) remain manual fields.</div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 4: PATROLLER FLOW ═══ -->
+<section class="slide" id="workflow">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--orange)">HOW IT WORKS — PATROLLER VIEW</div>
+  <h2 class="sh">Your new workflow</h2>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1 1 340px">
+      <div class="fs"><div class="fs__line"></div><div class="fs__num">1</div><div><div class="fs__t">Open SmartPatrol AI link</div><div class="fs__d">New dedicated link — separate from current app. Same login, familiar interface.</div></div></div>
+      <div class="fs"><div class="fs__line"></div><div class="fs__num">2</div><div><div class="fs__t">Take a rider photo</div><div class="fs__d">Single photo of the rider with gear. Same as today — but now the AI processes it.</div></div></div>
+      <div class="fs"><div class="fs__line"></div><div class="fs__num">3</div><div><div class="fs__t">AI analyzes in under 10 seconds</div><div class="fs__d">Computer vision evaluates uniform, branding, helmet, safety gear, windshield. All compliance questions auto-filled.</div></div></div>
+      <div class="fs"><div class="fs__line"></div><div class="fs__num">4</div><div><div class="fs__t">Review pre-filled results</div><div class="fs__d">Each section shows PASS or FAIL. Tap 'Disagree' on any section you think the AI got wrong.</div></div></div>
+      <div class="fs"><div class="fs__line"></div><div class="fs__num">5</div><div><div class="fs__t">Complete hygiene questions manually</div><div class="fs__d">Non-visual checks (odor, hygiene, politeness) filled manually as today.</div></div></div>
+      <div class="fs"><div class="fs__num">6</div><div><div class="fs__t">Submit — done</div><div class="fs__d">Results sync to OMS automatically. Full audit trail with photo evidence.</div></div></div>
+    </div>
+    <div style="flex:0 0 220px">
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="phone__label">SMARTPATROL AI</div>
+          <div class="phone__capture"><div><div style="font-size:28px;margin-bottom:4px">📸</div><div style="font-family:var(--f);font-size:10px;color:var(--g400)">Tap to capture rider</div></div></div>
+          <div style="font-family:var(--f);font-size:10px;font-weight:700;color:var(--navy);margin-bottom:6px">AI Analysis Result</div>
+          <div class="phone__row"><span class="phone__item">Helmet</span><span class="phone__badge" style="color:var(--green);background:var(--green-s)">PASS</span></div>
+          <div class="phone__row"><span class="phone__item">Uniform</span><span class="phone__badge" style="color:var(--green);background:var(--green-s)">PASS</span></div>
+          <div class="phone__row"><span class="phone__item">Branding</span><span class="phone__badge" style="color:var(--green);background:var(--green-s)">PASS</span></div>
+          <div class="phone__row"><span class="phone__item">Safety Gear</span><span class="phone__badge" style="color:var(--green);background:var(--green-s)">PASS</span></div>
+          <div class="phone__row" style="border-bottom:none"><span class="phone__item">Windshield</span><span class="phone__badge" style="color:var(--red);background:var(--red-s)">FAIL</span></div>
+          <div class="phone__btns">
+            <div class="phone__btn" style="background:var(--green);color:var(--white)">Agree & Proceed</div>
+            <div class="phone__btn" style="background:var(--off);color:var(--red);border:1px solid var(--g100)">Disagree</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--g400);text-align:center;margin-top:10px;letter-spacing:0.05em">CONCEPTUAL MOCKUP<br>Final screenshots shared before pilot</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 5: WHAT CHANGES ═══ -->
+<section class="slide" style="background:var(--off)" id="changes">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--orange)">IMPACT OVERVIEW</div>
+  <h2 class="sh">What changes vs. what stays the same</h2>
+  <div class="flex">
+    <div style="flex:1 1 300px;background:var(--white);border-radius:10px;padding:22px 20px;border:1px solid var(--g100)">
+      <div style="font-family:var(--f);font-size:14px;font-weight:800;color:var(--green);margin-bottom:14px">✅ What changes</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">New dedicated link for SmartPatrol AI checks</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">AI pre-fills compliance answers from rider photo</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">Patrollers review + confirm/override AI results</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">Separate pilot dashboard in OMS (data not mixed)</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;line-height:1.5">Faster checks: target ~6 min vs 10-12 today</div>
+    </div>
+    <div style="flex:1 1 300px;background:var(--white);border-radius:10px;padding:22px 20px;border:1px solid var(--g100)">
+      <div style="font-family:var(--f);font-size:14px;font-weight:800;color:var(--navy);margin-bottom:14px">🔒 What stays the same</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">Patroller field operations and routes unchanged</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">Hygiene, odor, politeness checks remain manual</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">Existing OMS data and reports untouched</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">Authentication, permissions, roles</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;border-bottom:1px solid var(--g100);line-height:1.5">Face recognition system</div>
+      <div style="font-family:var(--f);font-size:13px;color:var(--g600);padding:6px 0;line-height:1.5">No app install — works in browser</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 6: MARKET GUIDELINES (NEW) ═══ -->
+<section class="slide" id="guidelines">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--red)">ACTION REQUIRED — ALL MARKETS</div>
+  <h2 class="sh">Market-specific compliance guidelines</h2>
+  <p class="lead">The AI is only as good as the standards it's trained on. Each market must provide detailed compliance guidelines before the pilot starts. This ensures the AI — and patrollers — are aligned on exactly what constitutes a pass or fail.</p>
+
+  <div style="background:var(--white);border:1px solid var(--g100);border-radius:10px;overflow:hidden;margin-bottom:20px">
+    <div style="padding:14px 16px 6px"><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy)">What each market needs to provide</div></div>
+    <table class="gl-table">
+      <thead><tr><th>Gear Item</th><th>Required Input</th><th>Examples Needed</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr><td>T-Shirt</td><td>Current branding standard, acceptable wear level, old vs new logo distinction</td><td>Compliant (new branding, clean) · Violation (old branding, stained, torn, faded, unbranded)</td><td><span class="gl-cat" style="background:var(--red-s);color:var(--red)">Mandatory</span></td></tr>
+        <tr><td>Trousers</td><td>Branding standard, acceptable condition, color requirements</td><td>Compliant (branded, clean) · Violation (unbranded, damaged, faded, wrong color)</td><td><span class="gl-cat" style="background:var(--red-s);color:var(--red)">Mandatory</span></td></tr>
+        <tr><td>Shoes</td><td>Closed shoe requirement, condition tolerance</td><td>Compliant (closed, clean) · Violation (sandals, slippers, damaged)</td><td><span class="gl-cat" style="background:var(--red-s);color:var(--red)">Mandatory</span></td></tr>
+        <tr><td>Jacket</td><td>Branding standard (if worn), condition tolerance</td><td>Compliant (branded, clean) · Violation (old branding, unbranded, torn)</td><td><span class="gl-cat" style="background:var(--blue-s);color:var(--blue)">If Worn</span></td></tr>
+        <tr><td>Cap</td><td>Branding standard (if worn), condition tolerance</td><td>Compliant (branded, clean) · Violation (unbranded, damaged, old branding)</td><td><span class="gl-cat" style="background:var(--blue-s);color:var(--blue)">If Worn</span></td></tr>
+        <tr><td>Helmet</td><td>Branding requirement, condition, fit criteria</td><td>Compliant (branded, intact) · Violation (cracked, unbranded, missing visor)</td><td><span class="gl-cat" style="background:var(--orange-s);color:var(--orange)">Manual + AI</span></td></tr>
+        <tr><td>Hair / Beard</td><td>Grooming standards, cultural considerations per market</td><td>Compliant (neat, groomed) · Violation (untidy, unkempt)</td><td><span class="gl-cat" style="background:var(--green-s);color:var(--green)">Hygiene</span></td></tr>
+        <tr><td>Windshield</td><td>Condition criteria, branding requirements</td><td>Compliant (intact, branded) · Violation (cracked, missing, unbranded)</td><td><span class="gl-cat" style="background:var(--red-s);color:var(--red)">Mandatory</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex">
+    <div class="callout" style="flex:1 1 260px">
+      <div class="callout__t">What we need from each market POC</div>
+      <div class="callout__d">1. Photos of the current correct kit (front + back)<br>2. Photos of common violations per item (unbranded, dirty, old branding, damaged, faded)<br>3. Strictness level per item (zero tolerance vs. warning)<br>4. Any market-specific exceptions (e.g. seasonal gear, regional uniform variants)<br>5. Sign-off from regional POC before guidelines are fed to the AI</div>
+    </div>
+    <div class="callout" style="flex:1 1 260px;background:var(--blue-s);border-color:rgba(59,130,246,0.2)">
+      <div class="callout__t" style="color:var(--blue)">Why this matters for patrollers</div>
+      <div class="callout__d">If the AI is trained on the wrong standards, patrollers will disagree with results constantly — defeating the purpose. Clear guidelines ensure the AI and patrollers are judging by the same rules. During pilot, every patroller override teaches the AI to improve — but only if the baseline standards are correct from the start.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 7: ARCHITECTURE ═══ -->
+<section class="slide" style="background:var(--off)" id="architecture">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--blue)">FOR IT & SECURITY TEAMS</div>
+  <h2 class="sh">Technical architecture</h2>
+  <p class="lead">SmartPatrol AI runs on a dedicated local GPU server. Rider images are processed within Boolanga's own infrastructure — no images sent to third-party AI providers.</p>
+  <div style="background:var(--white);border-radius:12px;padding:28px 24px;margin-bottom:20px;border:1px solid var(--g100)">
+    <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:center">
+      <div style="flex:0 0 160px;background:var(--off);border-radius:10px;padding:16px 14px;text-align:center;border:1px solid var(--g100)"><div style="font-size:28px;margin-bottom:6px">📱</div><div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--navy)">Rider / Patroller</div><div style="font-family:var(--mono);font-size:9px;color:var(--g400)">Browser (PWA)</div></div>
+      <div style="font-family:var(--f);font-size:20px;color:var(--g200)">→</div>
+      <div style="flex:0 0 160px;background:var(--off);border-radius:10px;padding:16px 14px;text-align:center;border:1px solid var(--g100)"><div style="font-size:28px;margin-bottom:6px">🖥️</div><div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--navy)">Boolanga Server</div><div style="font-family:var(--mono);font-size:9px;color:var(--g400)">FastAPI + PostgreSQL</div></div>
+      <div style="font-family:var(--f);font-size:20px;color:var(--g200)">→</div>
+      <div style="flex:0 0 160px;background:var(--off);border-radius:10px;padding:16px 14px;text-align:center;border:1px solid var(--g100)"><div style="font-size:28px;margin-bottom:6px">🧠</div><div style="font-family:var(--f);font-size:12px;font-weight:700;color:var(--navy)">Dedicated GPU</div><div style="font-family:var(--mono);font-size:9px;color:var(--g400)">Local AI Engine</div></div>
+    </div>
+  </div>
+  <div class="flex12">
+    <div class="sc" style="flex:1 1 200px"><div style="font-size:18px;margin-bottom:6px">🔒</div><div class="sc__t">Zero third-party data exposure</div><div class="sc__d">Images stay within Boolanga infrastructure. No external AI APIs process rider data.</div></div>
+    <div class="sc" style="flex:1 1 200px"><div style="font-size:18px;margin-bottom:6px">⚡</div><div class="sc__t">4-7 second processing</div><div class="sc__d">Dedicated GPU ensures consistent performance regardless of volume.</div></div>
+    <div class="sc" style="flex:1 1 200px"><div style="font-size:18px;margin-bottom:6px">🔄</div><div class="sc__t">Automatic fallback</div><div class="sc__d">If GPU is ever offline, requests transparently route to a backup path. No downtime.</div></div>
+    <div class="sc" style="flex:1 1 200px"><div style="font-size:18px;margin-bottom:6px">🛡️</div><div class="sc__t">Encrypted end-to-end</div><div class="sc__d">TLS 1.2+ in transit. Encrypted at rest. Role-based access. Full audit logs.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 8: DATA SECURITY ═══ -->
+<section class="slide" id="security">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--blue)">DATA & PRIVACY</div>
+  <h2 class="sh">Complete data isolation</h2>
+  <div class="flex">
+    <div style="flex:1 1 260px;background:var(--white);border-radius:10px;padding:20px 18px;border:1px solid var(--g100)">
+      <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px">🖼️ What the AI sees</div>
+      <div style="font-family:var(--f);font-size:12px;color:var(--g600);padding:4px 0"><span style="color:var(--green);font-size:10px">●</span> Rider gear and uniform</div>
+      <div style="font-family:var(--f);font-size:12px;color:var(--g600);padding:4px 0"><span style="color:var(--green);font-size:10px">●</span> Branding and safety equipment</div>
+      <div style="font-family:var(--f);font-size:12px;color:var(--g600);padding:4px 0"><span style="color:var(--green);font-size:10px">●</span> Vehicle and windshield condition</div>
+    </div>
+    <div style="flex:1 1 260px;background:var(--white);border-radius:10px;padding:20px 18px;border:1px solid var(--g100)">
+      <div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px">🛡️ Data safeguards</div>
+      <div style="font-family:var(--f);font-size:12px;color:var(--g600);padding:4px 0"><span style="color:var(--blue);font-size:10px">●</span> Images processed on dedicated GPU — not shared cloud</div>
+      <div style="font-family:var(--f);font-size:12px;color:var(--g600);padding:4px 0"><span style="color:var(--blue);font-size:10px">●</span> No images stored on AI server (in-memory only, wiped after analysis)</div>
+      <div style="font-family:var(--f);font-size:12px;color:var(--g600);padding:4px 0"><span style="color:var(--blue);font-size:10px">●</span> External security team audits infrastructure</div>
+      <div style="font-family:var(--f);font-size:12px;color:var(--g600);padding:4px 0"><span style="color:var(--blue);font-size:10px">●</span> Talabat security team has periodic review access</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 9: PILOT PLAN ═══ -->
+<section class="slide" style="background:var(--off)" id="pilot">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--orange)">PILOT PLAN</div>
+  <h2 class="sh">1-month pilot across all markets</h2>
+  <p class="lead">The pilot runs on a separate data track in OMS — no mixing with existing compliance data. All markets participate simultaneously.</p>
+  <div class="flex" style="margin-bottom:20px">
+    <div class="tl" style="background:var(--orange-s);border:1px solid var(--orange-b)"><div class="tl__w" style="color:var(--orange)">WEEK 1</div><div class="tl__t">Setup & Training</div><div class="tl__d">AI model trained on market-specific gear standards. Patroller briefing sessions per market. Dedicated SmartPatrol AI link distributed.</div></div>
+    <div class="tl" style="background:var(--off);border:1px solid var(--g100)"><div class="tl__w" style="color:var(--g400)">WEEK 2-3</div><div class="tl__t">Live Pilot</div><div class="tl__d">Patrollers use SmartPatrol AI for checks alongside existing workflow. AI accuracy tracked. Feedback collected daily.</div></div>
+    <div class="tl" style="background:var(--off);border:1px solid var(--g100)"><div class="tl__w" style="color:var(--g400)">WEEK 4</div><div class="tl__t">Review & Decision</div><div class="tl__d">Accuracy analysis, speed comparison, patroller feedback sessions. Go/no-go decision for full rollout.</div></div>
+  </div>
+  <div class="callout">
+    <div class="callout__t">Pilot data separation</div>
+    <div class="callout__d">All SmartPatrol AI pilot data lives in a separate OMS dashboard. Existing compliance reports, patroller metrics, and historical data are completely unaffected. If the pilot doesn't meet targets, the data is retired cleanly.</div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 10: KPIs ═══ -->
+<section class="slide" id="kpis">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--green)">PILOT SUCCESS CRITERIA</div>
+  <h2 class="sh">What we're measuring</h2>
+  <div style="background:var(--white);border-radius:10px;padding:8px 20px;border:1px solid var(--g100)">
+    <div class="kpi"><div class="kpi__icon">🎯</div><div class="kpi__label">AI accuracy (agreement with patroller judgment)</div><div class="kpi__target" style="color:var(--green);background:var(--green-s)">≥ 70%</div></div>
+    <div class="kpi"><div class="kpi__icon">⏱️</div><div class="kpi__label">Average check time reduction</div><div class="kpi__target" style="color:var(--blue);background:var(--blue-s)">Target: ~6 min</div></div>
+    <div class="kpi"><div class="kpi__icon">📈</div><div class="kpi__label">Audit volume increase (gradual)</div><div class="kpi__target" style="color:var(--orange);background:var(--orange-s)">40-60% more</div></div>
+    <div class="kpi"><div class="kpi__icon">💬</div><div class="kpi__label">Patroller satisfaction & feedback</div><div class="kpi__target" style="color:var(--navy);background:var(--off)">Positive trend</div></div>
+    <div class="kpi"><div class="kpi__icon">🔄</div><div class="kpi__label">Override rate (patrollers disagreeing with AI)</div><div class="kpi__target" style="color:var(--g400);background:var(--off)">Track & optimize</div></div>
+    <div class="kpi" style="border-bottom:none"><div class="kpi__icon">🗣️</div><div class="kpi__label">End-of-pilot feedback sessions with each market team</div><div class="kpi__target" style="color:var(--orange);background:var(--orange-s)">Week 4</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 11: PATROLLERS ═══ -->
+<section class="slide" style="background:var(--off)" id="patrollers">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--orange)">FOR T-PATROLLERS</div>
+  <h2 class="sh">What you need to know</h2>
+  <div class="flex">
+    <div style="flex:1 1 240px;background:var(--white);border-radius:10px;padding:18px 16px;border:1px solid var(--g100)"><div style="font-size:22px;margin-bottom:8px">🔗</div><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">New link, same login</div><div style="font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6">You'll receive a dedicated SmartPatrol AI link. Same credentials, familiar interface. No app to install.</div></div>
+    <div style="flex:1 1 240px;background:var(--white);border-radius:10px;padding:18px 16px;border:1px solid var(--g100)"><div style="font-size:22px;margin-bottom:8px">📸</div><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">Take the photo as usual</div><div style="font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6">Single rider photo with gear. The AI handles the rest — analyzes and pre-fills every field in under 10 seconds.</div></div>
+    <div style="flex:1 1 240px;background:var(--white);border-radius:10px;padding:18px 16px;border:1px solid var(--g100)"><div style="font-size:22px;margin-bottom:8px">✅</div><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">You're still in control</div><div style="font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6">AI suggests answers. You have the final say. Tap 'Disagree' on any section you think the AI got wrong.</div></div>
+    <div style="flex:1 1 240px;background:var(--white);border-radius:10px;padding:18px 16px;border:1px solid var(--g100)"><div style="font-size:22px;margin-bottom:8px">✍️</div><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">Hygiene stays manual</div><div style="font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6">Odor, hygiene, politeness — these can't be checked by AI. You fill these in as you do today.</div></div>
+    <div style="flex:1 1 240px;background:var(--white);border-radius:10px;padding:18px 16px;border:1px solid var(--g100)"><div style="font-size:22px;margin-bottom:8px">📊</div><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">Your feedback shapes the AI</div><div style="font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6">Every time you disagree with the AI, it helps us improve. Your overrides are the most valuable data during pilot.</div></div>
+    <div style="flex:1 1 240px;background:var(--white);border-radius:10px;padding:18px 16px;border:1px solid var(--g100)"><div style="font-size:22px;margin-bottom:8px">⏰</div><div style="font-family:var(--f);font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">Should be faster</div><div style="font-family:var(--f);font-size:12px;color:var(--g600);line-height:1.6">Target is cutting check time nearly in half. More checks per shift, less form-filling, more time in the field.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 12: ROLES ═══ -->
+<section class="slide" id="roles">
+<div class="slide__inner">
+  <div class="tag" style="color:var(--orange)">ROLES DURING PILOT</div>
+  <h2 class="sh">Who does what</h2>
+  <div class="flex12">
+    <div class="role" style="border-top:3px solid var(--orange)"><div class="role__t">T-Patrollers</div><div class="role__item"><span class="role__dot" style="color:var(--orange)">●</span> Use SmartPatrol AI link for checks</div><div class="role__item"><span class="role__dot" style="color:var(--orange)">●</span> Confirm or override AI results</div><div class="role__item"><span class="role__dot" style="color:var(--orange)">●</span> Flag issues and provide daily feedback</div></div>
+    <div class="role" style="border-top:3px solid var(--green)"><div class="role__t">Compliance / RQS</div><div class="role__item"><span class="role__dot" style="color:var(--green)">●</span> Monitor pilot dashboard in OMS</div><div class="role__item"><span class="role__dot" style="color:var(--green)">●</span> Review accuracy and override patterns</div><div class="role__item"><span class="role__dot" style="color:var(--green)">●</span> Define gear standards per market</div></div>
+    <div class="role" style="border-top:3px solid var(--blue)"><div class="role__t">Regional Logistics</div><div class="role__item"><span class="role__dot" style="color:var(--blue)">●</span> Coordinate patroller briefings</div><div class="role__item"><span class="role__dot" style="color:var(--blue)">●</span> Track volume and coverage KPIs</div><div class="role__item"><span class="role__dot" style="color:var(--blue)">●</span> Report regional pilot results</div></div>
+    <div class="role" style="border-top:3px solid var(--navy)"><div class="role__t">IT / Security</div><div class="role__item"><span class="role__dot" style="color:var(--navy)">●</span> Verify data isolation and access</div><div class="role__item"><span class="role__dot" style="color:var(--navy)">●</span> Monitor system uptime and performance</div><div class="role__item"><span class="role__dot" style="color:var(--navy)">●</span> Security review of infrastructure</div></div>
+    <div class="role" style="border-top:3px solid var(--g400)"><div class="role__t">Boolanga</div><div class="role__item"><span class="role__dot" style="color:var(--g400)">●</span> AI model training and updates</div><div class="role__item"><span class="role__dot" style="color:var(--g400)">●</span> Technical support during pilot</div><div class="role__item"><span class="role__dot" style="color:var(--g400)">●</span> Accuracy optimization from feedback</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ SLIDE 13: CLOSE ═══ -->
+<section class="slide" style="background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 60%,var(--navy-light) 100%)">
+<div class="slide__inner" style="text-align:center">
+  <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--g400);margin-bottom:20px">SUMMARY</div>
+  <h1 style="font-family:var(--f);font-size:clamp(26px,4vw,40px);font-weight:800;color:var(--white);line-height:1.15;margin:0 0 16px">Faster checks. Better accuracy.<br>Same patroller, smarter tools.</h1>
+  <p style="font-family:var(--f);font-size:16px;color:var(--g200);margin:0 auto 32px;max-width:520px;line-height:1.6">SmartPatrol AI doesn't replace patrollers — it removes the tedious parts so you can focus on what matters: being in the field and ensuring rider compliance.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:36px">
+    <div class="stat" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)"><div class="stat__v" style="color:var(--orange)">&lt;10<span class="stat__u"> sec</span></div><div class="stat__l">AI analysis time</div></div>
+    <div class="stat" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)"><div class="stat__v" style="color:var(--green)">70<span class="stat__u">%+</span></div><div class="stat__l">Accuracy target</div></div>
+    <div class="stat" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)"><div class="stat__v" style="color:var(--blue)">40-60<span class="stat__u">%</span></div><div class="stat__l">More audits per shift</div></div>
+  </div>
+  <div style="font-family:var(--mono);font-size:10px;color:var(--g400);letter-spacing:0.14em">BOOLANGA © 2026 — CONFIDENTIAL</div>
+</div>
+</section>
+
+</body>
+</html>
